@@ -1,40 +1,55 @@
 import { useTranslation } from "react-i18next"
 import { motion } from "framer-motion"
 import {
-  Database, Layout, Server, Cpu, Container,
-  Terminal
+  Code2, Layout, Server, Database, Container,
+  ShieldCheck, Cpu, GitBranch, Shield
 } from "lucide-react"
 
 const skillCategories = [
   {
+    title: "Programming Languages",
+    skills: ["TypeScript", "JavaScript (ES6+)", "Java", "SQL", "HTML5", "CSS3"],
+    icon: Code2,
+  },
+  {
     title: "Frontend",
-    skills: ["React", "TypeScript", "TailwindCSS", "HTML/CSS"],
+    skills: ["React", "React Router", "Context API", "Redux", "Tailwind CSS", "Bootstrap"],
     icon: Layout,
   },
   {
     title: "Backend",
-    skills: ["Node.js", "Express", "Python", "FastAPI"],
+    skills: ["Node.js", "Express", "NestJS", "Spring Boot", "REST APIs", "Webhooks"],
     icon: Server,
   },
   {
-    title: "Database",
-    skills: ["PostgreSQL", "MongoDB", "Redis"],
+    title: "Databases",
+    skills: ["PostgreSQL", "MySQL", "SQLite", "Prisma ORM", "Sequelize"],
     icon: Database,
   },
   {
     title: "DevOps",
-    skills: ["Docker", "CI/CD", "AWS", "Linux"],
+    skills: ["Docker", "Docker Compose", "Linux (Ubuntu)", "Git", "GitHub"],
     icon: Container,
   },
   {
-    title: "Tools",
-    skills: ["Git", "VS Code", "Figma", "Postman"],
-    icon: Terminal,
+    title: "Testing",
+    skills: ["Jest", "JUnit", "Mockito"],
+    icon: ShieldCheck,
   },
   {
     title: "AI & Automation",
-    skills: ["LLM", "LangChain", "RAG", "Automation"],
+    skills: ["OpenAI API / LLM Integration", "Prompt Engineering", "Context Engineering", "AI Agents", "n8n", "Make", "Zapier"],
     icon: Cpu,
+  },
+  {
+    title: "Architecture",
+    skills: ["Clean Architecture", "Layered Architecture", "SOLID", "Clean Code", "Design Patterns", "REST API Design"],
+    icon: GitBranch,
+  },
+  {
+    title: "Security",
+    skills: ["OWASP Top 10", "API Security", "Input Validation", "Authentication & Authorization"],
+    icon: Shield,
   },
 ]
 
