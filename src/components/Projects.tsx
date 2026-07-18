@@ -58,7 +58,7 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group bg-denim-900/30 border border-denim-800/50 rounded-2xl overflow-hidden hover:border-denim-600/50 transition-all duration-300"
+              className="group bg-denim-800/40 border border-denim-700/50 rounded-2xl overflow-hidden hover:border-denim-500/50 transition-all duration-300"
             >
               <div className="overflow-hidden">
                 <img
@@ -78,7 +78,7 @@ export default function Projects() {
                   {project.tech.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2 py-1 text-xs rounded-md bg-denim-800/50 text-denim-300 border border-denim-700/50"
+                      className="px-2 py-1 text-xs rounded-md bg-denim-800/70 text-denim-200 border border-denim-600/50"
                     >
                       {tech}
                     </span>
@@ -89,7 +89,7 @@ export default function Projects() {
                     href={project.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-sm text-denim-400 hover:text-denim-300 transition-colors"
+                    className="flex items-center gap-1 text-sm text-denim-300 hover:text-denim-200 transition-colors"
                   >
                     <ExternalLink className="w-4 h-4" />
                     {t("projects.view_project")}
@@ -98,7 +98,7 @@ export default function Projects() {
                     href={project.code}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-sm text-denim-400 hover:text-denim-300 transition-colors"
+                    className="flex items-center gap-1 text-sm text-denim-300 hover:text-denim-200 transition-colors"
                   >
                     <Code2 className="w-4 h-4" />
                     {t("projects.view_code")}

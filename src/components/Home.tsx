@@ -77,7 +77,7 @@ export default function Home() {
                 key={label}
                 className="flex flex-col items-center gap-2 group"
               >
-                <div className="p-3 rounded-xl bg-denim-900/50 border border-denim-800/50 group-hover:border-denim-500/50 group-hover:bg-denim-800/50 transition-all duration-300">
+                <div className="p-3 rounded-xl bg-denim-800/60 border border-denim-700/50 group-hover:border-denim-400/50 group-hover:bg-denim-700/60 transition-all duration-300">
                   <Icon className="w-6 h-6 text-denim-400 group-hover:text-denim-300" />
                 </div>
                 <span className="text-xs text-denim-400 group-hover:text-denim-300 transition-colors">

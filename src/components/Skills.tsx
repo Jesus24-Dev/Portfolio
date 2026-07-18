@@ -82,10 +82,10 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-denim-900/30 border border-denim-800/50 rounded-2xl p-6 hover:border-denim-600/50 transition-all duration-300 group"
+              className="bg-denim-800/40 border border-denim-700/50 rounded-2xl p-6 hover:border-denim-500/50 transition-all duration-300 group"
             >
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2 rounded-lg bg-denim-800/50 group-hover:bg-denim-700/50 transition-colors">
+                <div className="p-2 rounded-lg bg-denim-700/60 group-hover:bg-denim-600/60 transition-colors">
                   <category.icon className="w-5 h-5 text-denim-400" />
                 </div>
                 <h3 className="text-lg font-semibold text-white">
@@ -96,7 +96,7 @@ export default function Skills() {
                 {category.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="px-3 py-1.5 text-sm rounded-lg bg-denim-800/30 text-denim-300 border border-denim-700/30 hover:bg-denim-800/50 hover:text-denim-200 hover:border-denim-600/50 transition-all duration-200"
+                    className="px-3 py-1.5 text-sm rounded-lg bg-denim-800/60 text-denim-200 border border-denim-600/50 hover:bg-denim-700/60 hover:text-white hover:border-denim-400/50 transition-all duration-200"
                   >
                     {skill}
                   </span>

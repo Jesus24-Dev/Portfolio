@@ -78,7 +78,7 @@ export default function Contact() {
                 setFormData({ ...formData, name: e.target.value })
               }
               placeholder={t("contact.placeholder_name")}
-              className="w-full px-4 py-3 rounded-xl bg-denim-900/30 border border-denim-800/50 text-white placeholder-denim-500 focus:outline-none focus:border-denim-500 transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-denim-800/40 border border-denim-700/50 text-white placeholder-denim-400 focus:outline-none focus:border-denim-400 transition-colors"
             />
           </div>
 
@@ -95,7 +95,7 @@ export default function Contact() {
                 setFormData({ ...formData, email: e.target.value })
               }
               placeholder={t("contact.placeholder_email")}
-              className="w-full px-4 py-3 rounded-xl bg-denim-900/30 border border-denim-800/50 text-white placeholder-denim-500 focus:outline-none focus:border-denim-500 transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-denim-800/40 border border-denim-700/50 text-white placeholder-denim-400 focus:outline-none focus:border-denim-400 transition-colors"
             />
           </div>
 
@@ -115,7 +115,7 @@ export default function Contact() {
                 setFormData({ ...formData, message: e.target.value })
               }
               placeholder={t("contact.placeholder_message")}
-              className="w-full px-4 py-3 rounded-xl bg-denim-900/30 border border-denim-800/50 text-white placeholder-denim-500 focus:outline-none focus:border-denim-500 transition-colors resize-none"
+              className="w-full px-4 py-3 rounded-xl bg-denim-800/40 border border-denim-700/50 text-white placeholder-denim-400 focus:outline-none focus:border-denim-400 transition-colors resize-none"
             />
           </div>
 

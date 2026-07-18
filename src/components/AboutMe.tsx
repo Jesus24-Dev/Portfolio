@@ -34,7 +34,7 @@ export default function AboutMe() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="bg-denim-900/30 border border-denim-800/50 rounded-2xl p-8 md:p-12 backdrop-blur-sm"
+          className="bg-denim-800/40 border border-denim-700/50 rounded-2xl p-8 md:p-12 backdrop-blur-sm"
         >
           <div className="text-denim-200 text-lg md:text-xl leading-relaxed mb-8 text-center space-y-4">
             {t("about.description").split("\n").map((paragraph, i) => (
@@ -49,7 +49,7 @@ export default function AboutMe() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-denim-800/50 border border-denim-700/50 text-denim-200 hover:bg-denim-700 hover:text-white hover:border-denim-500 transition-all duration-300"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-denim-800/70 border border-denim-600/50 text-denim-200 hover:bg-denim-700 hover:text-white hover:border-denim-400 transition-all duration-300"
               >
                 <Icon className="w-5 h-5" />
                 <span>{t(`about.${label}`)}</span>
