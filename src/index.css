@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-denim-50: #f2f6fd;
+  --color-denim-100: #e4edfa;
+  --color-denim-200: #c2d9f5;
+  --color-denim-300: #8cb9ed;
+  --color-denim-400: #4f95e1;
+  --color-denim-500: #2878cf;
+  --color-denim-600: #1a5fb4;
+  --color-denim-700: #164a8e;
+  --color-denim-800: #164076;
+  --color-denim-900: #183762;
+  --color-denim-950: #102341;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-denim-950 text-white;
+}

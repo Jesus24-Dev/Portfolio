@@ -1,0 +1,44 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Sobre Mí",
+    "projects": "Proyectos",
+    "skills": "Habilidades",
+    "contact": "Contacto"
+  },
+  "home": {
+    "greeting": "Hola, soy",
+    "name": "Tu Nombre",
+    "profession": "Full Stack Developer | AI Automation | LLM Engineering",
+    "description": "Desarrollador Full Stack enfocado en sistemas backend escalables, aplicaciones web modernas, automatización y soluciones impulsadas por IA.",
+    "tech_stack": "Stack Tecnológico"
+  },
+  "about": {
+    "title": "Sobre Mí",
+    "description": "Soy un Desarrollador Full Stack apasionado por crear aplicaciones web modernas. Me especializo en construir sistemas backend escalables con Node.js y Express, frontends dinámicos con React y TypeScript, y desplegar soluciones impulsadas por IA. Me encanta convertir problemas complejos en soluciones simples, hermosas e intuitivas.",
+    "contact_me": "Contáctame",
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
+  },
+  "projects": {
+    "title": "Proyectos",
+    "view_project": "Ver Proyecto",
+    "view_code": "Ver Código"
+  },
+  "skills": {
+    "title": "Habilidades y Tecnologías"
+  },
+  "contact": {
+    "title": "Contáctame",
+    "name": "Nombre",
+    "email": "Correo",
+    "message": "Mensaje",
+    "send": "Enviar Mensaje",
+    "sending": "Enviando...",
+    "success": "¡Mensaje enviado exitosamente!",
+    "error": "Error al enviar el mensaje. Intenta de nuevo.",
+    "placeholder_name": "Tu nombre",
+    "placeholder_email": "tu@correo.com",
+    "placeholder_message": "Tu mensaje..."
+  }
+}
