@@ -36,9 +36,11 @@ export default function AboutMe() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="bg-denim-900/30 border border-denim-800/50 rounded-2xl p-8 md:p-12 backdrop-blur-sm"
         >
-          <p className="text-denim-200 text-lg md:text-xl leading-relaxed mb-8 text-center">
-            {t("about.description")}
-          </p>
+          <div className="text-denim-200 text-lg md:text-xl leading-relaxed mb-8 text-center space-y-4">
+            {t("about.description").split("\n").map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </div>
 
           <div className="flex flex-wrap justify-center gap-4">
             {socialLinks.map(({ icon: Icon, label, href }) => (

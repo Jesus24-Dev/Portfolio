@@ -15,7 +15,7 @@
   },
   "about": {
     "title": "About Me",
-    "description": "I am a passionate Full Stack Developer with experience in building modern web applications. I specialize in creating scalable backend systems with Node.js and Express, dynamic frontends with React and TypeScript, and deploying AI-powered solutions. I love turning complex problems into simple, beautiful, and intuitive solutions.",
+    "description": "I'm a Full Stack Developer with a strong focus on backend development, passionate about building scalable, secure, and maintainable software.\n\nMy primary stack includes TypeScript, Node.js, Express, React, PostgreSQL, and Docker, and I enjoy designing REST APIs, architecting backend systems, and applying best practices such as SOLID principles, Clean Code, testing, and API security.\n\nBeyond web development, I've expanded my expertise into AI-powered applications, integrating Large Language Models (LLMs), applying Prompt Engineering and Context Engineering, and developing intelligent workflows through automation platforms like n8n and Make.",
     "contact_me": "Contact Me",
     "github": "GitHub",
     "linkedin": "LinkedIn"
