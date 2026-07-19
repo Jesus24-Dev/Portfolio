@@ -1,4 +1,4 @@
-import { useRef, useState, useMemo } from "react"
+import { useRef } from "react"
 import { useNavigate } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import { motion } from "framer-motion"
@@ -10,21 +10,6 @@ export default function Projects() {
   const navigate = useNavigate()
   const scrollRef = useRef<HTMLDivElement>(null)
   const lang = i18n.language.startsWith("es") ? "es" : "en"
-  const [selectedTech, setSelectedTech] = useState("")
-
-  const allTech = useMemo(() => {
-    const set = new Set<string>()
-    projects.forEach((p) => p.tech.forEach((t) => set.add(t)))
-    return Array.from(set).sort()
-  }, [])
-
-  const filtered = useMemo(
-    () =>
-      selectedTech
-        ? projects.filter((p) => p.tech.includes(selectedTech))
-        : projects,
-    [selectedTech]
-  )
 
   const scroll = (direction: "left" | "right") => {
     if (!scrollRef.current) return
@@ -44,36 +29,10 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-4xl md:text-5xl font-bold text-center text-white mb-8"
+          className="text-4xl md:text-5xl font-bold text-center text-white mb-12"
         >
           {t("projects.title")}
         </motion.h2>
-
-        <div className="flex flex-wrap justify-center gap-2 mb-10">
-          <button
-            onClick={() => setSelectedTech("")}
-            className={`px-3 py-1.5 text-xs rounded-lg border transition-all duration-200 ${
-              !selectedTech
-                ? "bg-denim-600 border-denim-500 text-white"
-                : "bg-denim-800/50 border-denim-700/50 text-denim-300 hover:bg-denim-700/50"
-            }`}
-          >
-            {t("projects.filter_all")}
-          </button>
-          {allTech.map((tech) => (
-            <button
-              key={tech}
-              onClick={() => setSelectedTech(tech === selectedTech ? "" : tech)}
-              className={`px-3 py-1.5 text-xs rounded-lg border transition-all duration-200 ${
-                tech === selectedTech
-                  ? "bg-denim-600 border-denim-500 text-white"
-                  : "bg-denim-800/50 border-denim-700/50 text-denim-300 hover:bg-denim-700/50"
-              }`}
-            >
-              {tech}
-            </button>
-          ))}
-        </div>
 
         <div className="relative">
           <button
@@ -95,7 +54,7 @@ export default function Projects() {
             className="flex gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-4"
             style={{ scrollbarWidth: "none" }}
           >
-            {filtered.map((project, index) => {
+            {projects.map((project, index) => {
               const content = project[lang]
               return (
                 <motion.div
