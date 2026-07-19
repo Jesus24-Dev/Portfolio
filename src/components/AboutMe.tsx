@@ -3,9 +3,9 @@ import { motion } from "framer-motion"
 import { Mail, Code2, Globe } from "lucide-react"
 
 const socialLinks = [
-  { icon: Mail, label: "contact_me", href: "mailto:email@example.com" },
-  { icon: Code2, label: "github", href: "https://github.com" },
-  { icon: Globe, label: "linkedin", href: "https://linkedin.com" },
+  { icon: Mail, label: "contact_me", href: "mailto:siritjesus24@gmail.com" },
+  { icon: Code2, label: "github", href: "https://github.com/Jesus24-Dev" },
+  { icon: Globe, label: "linkedin", href: "https://www.linkedin.com/in/jes%C3%BAs-sirit-b94037266/" },
 ]
 
 export default function AboutMe() {

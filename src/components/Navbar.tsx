@@ -21,7 +21,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-3">
             <a
-              href="https://github.com"
+              href="https://github.com/Jesus24-Dev"
               target="_blank"
               rel="noopener noreferrer"
               className="shrink-0"
