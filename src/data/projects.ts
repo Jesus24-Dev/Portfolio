@@ -113,4 +113,47 @@ export const projects: Project[] = [
         "El proyecto dio como resultado una plataforma administrativa completa para la gestión logística de empresas courier, desarrollada bajo una arquitectura por capas utilizando Express, Prisma y PostgreSQL en el backend, junto con React y Vite en el frontend. Se implementaron autenticación mediante JWT, control de acceso por roles, dashboard con indicadores, CRUDs para los principales módulos del negocio, soporte para múltiples agencias, generación automática de códigos de rastreo, gestión visual de automatizaciones y despliegue mediante Docker. La arquitectura modular facilita la evolución del sistema y constituye una base sólida para futuras integraciones con servicios externos y motores de automatización.",
     },
   },
+  {
+    id: "medical-appointments-manager",
+    image: "/projects/medical.webp",
+    tech: [
+      "Java",
+      "Spring Boot",
+      "Spring MVC",
+      "Spring Security",
+      "Spring Data JPA",
+      "Hibernate",
+      "MySQL",
+      "Thymeleaf",
+      "Tailwind CSS",
+    ],
+    live: "",
+    code: "https://github.com/Jesus24-Dev/SpringBoot-Medical-Appointments-Manager",
+    en: {
+      title: "Medical Appointments Manager",
+      description:
+        "Web application for managing medical appointments that allows patients to register, browse available specialists and manage their consultations through a solution developed with Spring Boot and MySQL.",
+      problemContext:
+        "Manual administration of medical appointments can generate schedule conflicts, duplicate reservations and difficulties for patients to consult or manage their upcoming appointments. Both medical centers and patients need a platform that allows organizing specialist availability, controlling reservations and offering secure access to each user's information.",
+      objective:
+        "Develop a web application that allows managing the complete medical reservation process, incorporating user authentication, specialist management, appointment scheduling and cancellation, as well as validations that guarantee schedule availability and integrity of stored information.",
+      systemFlow:
+        "Patients create an account and log in through Spring Security to access the system functionalities. Once authenticated, they can browse the list of doctors, filter by specialty and select a professional along with an available date and time to schedule an appointment. The system automatically validates schedule availability and prevents duplicate reservations. From their personal dashboard, users can view their complete appointment history and cancel only those appointments whose date has not yet passed.",
+      result:
+        "The project resulted in a functional application for medical appointment management developed with Spring Boot following a modular architecture. Secure authentication was implemented, role-based access control, data persistence with JPA and Hibernate, business validations to avoid schedule conflicts and a responsive web interface built with Thymeleaf and Tailwind CSS. The application demonstrates the use of best practices in enterprise web application development within the Spring ecosystem.",
+    },
+    es: {
+      title: "Medical Appointments Manager",
+      description:
+        "Aplicación web para la gestión de citas médicas que permite a pacientes registrarse, consultar especialistas disponibles y administrar sus consultas mediante una solución desarrollada con Spring Boot y MySQL.",
+      problemContext:
+        "La administración manual de citas médicas puede generar conflictos de horarios, duplicidad de reservas y dificultades para que los pacientes consulten o gestionen sus próximas consultas. Tanto los centros médicos como los pacientes necesitan una plataforma que permita organizar la disponibilidad de los especialistas, controlar las reservas y ofrecer acceso seguro a la información de cada usuario.",
+      objective:
+        "Desarrollar una aplicación web que permita gestionar el proceso completo de reservas médicas, incorporando autenticación de usuarios, administración de especialistas, programación y cancelación de citas, así como validaciones que garanticen la disponibilidad de horarios y la integridad de la información almacenada.",
+      systemFlow:
+        "Los pacientes crean una cuenta e inician sesión mediante Spring Security para acceder a las funcionalidades del sistema. Una vez autenticados, pueden consultar el listado de médicos, filtrar por especialidad y seleccionar un profesional junto con una fecha y hora disponibles para agendar una cita. El sistema valida automáticamente la disponibilidad del horario y evita reservas duplicadas. Desde su panel personal, los usuarios pueden consultar el historial completo de citas y cancelar únicamente aquellas consultas cuya fecha aún no haya transcurrido.",
+      result:
+        "El proyecto dio como resultado una aplicación funcional para la gestión de citas médicas desarrollada con Spring Boot siguiendo una arquitectura modular. Se implementó autenticación segura, control de acceso mediante roles, persistencia de datos con JPA e Hibernate, validaciones de negocio para evitar conflictos de agenda y una interfaz web responsive construida con Thymeleaf y Tailwind CSS. La aplicación demuestra el uso de buenas prácticas en el desarrollo de aplicaciones web empresariales dentro del ecosistema Spring.",
+    },
+  },
 ]
