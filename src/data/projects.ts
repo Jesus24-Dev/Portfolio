@@ -156,4 +156,47 @@ export const projects: Project[] = [
         "El proyecto dio como resultado una aplicación funcional para la gestión de citas médicas desarrollada con Spring Boot siguiendo una arquitectura modular. Se implementó autenticación segura, control de acceso mediante roles, persistencia de datos con JPA e Hibernate, validaciones de negocio para evitar conflictos de agenda y una interfaz web responsive construida con Thymeleaf y Tailwind CSS. La aplicación demuestra el uso de buenas prácticas en el desarrollo de aplicaciones web empresariales dentro del ecosistema Spring.",
     },
   },
+  {
+    id: "secure-focus-tracker-automation",
+    image: "/projects/focus-automation-workflow.png",
+    tech: [
+      "n8n",
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "HMAC",
+      "Docker",
+      "PostgreSQL",
+      "Notion API",
+      "Slack API",
+    ],
+    live: "",
+    code: "https://github.com/Jesus24-Dev/focus-tracker-automation-workflow",
+    en: {
+      title: "Secure API Automation Pipeline",
+      description:
+        "Workflow developed with n8n to orchestrate requests between services through validation, HMAC signature generation, automatic retries and centralized execution monitoring.",
+      problemContext:
+        "Distributed systems require an integration layer capable of coordinating requests between multiple services securely and reliably. When communication is done directly between applications, it becomes difficult to validate data, guarantee request authenticity, handle transient errors and maintain traceability over each execution. An automation was needed to centralize these processes and provide monitoring, fault recovery and event logging mechanisms.",
+      objective:
+        "Develop an n8n workflow responsible for validating incoming requests, normalizing received information, generating HMAC cryptographic signatures through a specialized service, securely communicating different APIs and automatically recording both successful executions and errors produced during the flow.",
+      systemFlow:
+        "The workflow begins by receiving requests through a Webhook. Each request is validated to verify it contains the required information before being normalized to a standard format. Subsequently, the flow sends the data to a service responsible for generating an HMAC signature used to authenticate communication with the target API. If a temporary failure occurs during this process, the workflow applies a retry policy before logging the error. Once the signature is obtained, the request is sent to the corresponding API including the authentication header. Finally, the execution is recorded in Notion, notifications are sent via Slack and an Error Trigger catches any unhandled exception to facilitate monitoring and debugging.",
+      result:
+        "The workflow provides a secure and resilient integration layer for inter-service communication, reducing manual intervention and increasing reliability of automated operations. The incorporation of validations, HMAC signatures, automatic retries, centralized logging, notifications and global error handling improves system observability and facilitates maintenance of event-driven architectures and integrations between multiple applications.",
+    },
+    es: {
+      title: "Secure API Automation Pipeline",
+      description:
+        "Workflow desarrollado con n8n para orquestar solicitudes entre servicios mediante validación, generación de firmas HMAC, reintentos automáticos y monitoreo centralizado de las ejecuciones.",
+      problemContext:
+        "Los sistemas distribuidos requieren una capa de integración capaz de coordinar solicitudes entre múltiples servicios de forma segura y confiable. Cuando la comunicación se realiza directamente entre aplicaciones, resulta difícil validar datos, garantizar la autenticidad de las peticiones, manejar errores transitorios y mantener trazabilidad sobre cada ejecución. Era necesario implementar una automatización que centralizara estos procesos y proporcionara mecanismos de monitoreo, recuperación ante fallos y registro de eventos.",
+      objective:
+        "Desarrollar un workflow en n8n encargado de validar solicitudes entrantes, normalizar la información recibida, generar firmas criptográficas HMAC mediante un servicio especializado, comunicar de forma segura diferentes APIs y registrar automáticamente tanto las ejecuciones exitosas como los errores producidos durante el flujo.",
+      systemFlow:
+        "El workflow comienza recibiendo solicitudes mediante un Webhook. Cada petición es validada para comprobar que contiene la información requerida antes de ser normalizada a un formato estándar. Posteriormente, el flujo envía los datos a un servicio encargado de generar una firma HMAC utilizada para autenticar la comunicación con la API de destino. Si ocurre un fallo temporal durante este proceso, el workflow aplica una política de reintentos antes de registrar el error. Una vez obtenida la firma, la solicitud es enviada a la API correspondiente incluyendo el encabezado de autenticación. Finalmente, la ejecución se registra en Notion, se envían notificaciones mediante Slack y un Error Trigger captura cualquier excepción no controlada para facilitar el monitoreo y la depuración.",
+      result:
+        "El workflow proporciona una capa de integración segura y resiliente para la comunicación entre servicios, reduciendo la intervención manual y aumentando la confiabilidad de las operaciones automatizadas. La incorporación de validaciones, firmas HMAC, reintentos automáticos, registros centralizados, notificaciones y manejo global de errores mejora la observabilidad del sistema y facilita el mantenimiento de arquitecturas basadas en eventos e integraciones entre múltiples aplicaciones.",
+    },
+  },
 ]
