@@ -1,3 +1,4 @@
+import { useEffect } from "react"
 import { useParams, useNavigate } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import { motion } from "framer-motion"
@@ -6,8 +7,13 @@ import { projects } from "../data/projects"
 
 export default function ProjectDetail() {
   const { id } = useParams<{ id: string }>()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const navigate = useNavigate()
+  const lang = i18n.language.startsWith("es") ? "es" : "en"
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
 
   const project = projects.find((p) => p.id === id)
 
@@ -15,7 +21,9 @@ export default function ProjectDetail() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-denim-950">
         <div className="text-center">
-          <h1 className="text-4xl font-bold text-white mb-4">Project not found</h1>
+          <h1 className="text-4xl font-bold text-white mb-4">
+            {lang === "es" ? "Proyecto no encontrado" : "Project not found"}
+          </h1>
           <button
             onClick={() => navigate("/")}
             className="text-denim-400 hover:text-denim-300 transition-colors"
@@ -27,11 +35,13 @@ export default function ProjectDetail() {
     )
   }
 
+  const content = project[lang]
+
   const sections = [
-    { label: t("projects.detail.problem_context"), content: project.problemContext },
-    { label: t("projects.detail.objective"), content: project.objective },
-    { label: t("projects.detail.system_flow"), content: project.systemFlow },
-    { label: t("projects.detail.result"), content: project.result },
+    { label: t("projects.detail.problem_context"), content: content.problemContext },
+    { label: t("projects.detail.objective"), content: content.objective },
+    { label: t("projects.detail.system_flow"), content: content.systemFlow },
+    { label: t("projects.detail.result"), content: content.result },
   ]
 
   return (
@@ -53,7 +63,7 @@ export default function ProjectDetail() {
           transition={{ delay: 0.1 }}
           className="text-4xl md:text-5xl font-bold text-white mb-8"
         >
-          {project.title}
+          {content.title}
         </motion.h1>
 
         <motion.img
@@ -61,7 +71,7 @@ export default function ProjectDetail() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
           src={project.image}
-          alt={project.title}
+          alt={content.title}
           className="w-full rounded-2xl mb-12 object-cover"
         />
 

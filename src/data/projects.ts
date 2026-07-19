@@ -1,67 +1,69 @@
-export interface Project {
-  id: string
+export interface ProjectLocale {
   title: string
   description: string
-  image: string
-  tech: string[]
-  live: string
-  code: string
   problemContext: string
   objective: string
   systemFlow: string
   result: string
 }
 
+export interface Project {
+  id: string
+  image: string
+  tech: string[]
+  live: string
+  code: string
+  en: ProjectLocale
+  es: ProjectLocale
+}
+
 export const projects: Project[] = [
   {
-    id: "project-one",
-    title: "Project One",
-    description: "A full-stack web application built with React and Node.js",
-    tech: ["React", "Node.js", "PostgreSQL", "Docker"],
-    image: "https://placehold.co/1200x600/1a5fb4/ffffff?text=Project+1",
-    live: "https://example.com",
-    code: "https://github.com",
-    problemContext:
-      "The client needed a scalable web platform to manage their growing user base and streamline internal operations. The existing solution could not handle the traffic and lacked modern features.",
-    objective:
-      "Build a robust full-stack application that supports high concurrency, provides an intuitive user interface, and enables rapid feature iterations.",
-    systemFlow:
-      "Users interact with a React frontend that communicates via REST APIs with a Node.js/Express backend. Data is stored in PostgreSQL with read replicas for performance. The entire stack runs in Docker containers orchestrated with Docker Compose.",
-    result:
-      "The application now serves 10x the previous user base with 99.9% uptime, reduced page load times by 60%, and enabled the team to ship new features weekly.",
-  },
-  {
-    id: "project-two",
-    title: "Project Two",
-    description: "AI-powered automation tool for data processing",
-    tech: ["Python", "FastAPI", "React", "AI"],
-    image: "https://placehold.co/1200x600/2878cf/ffffff?text=Project+2",
-    live: "https://example.com",
-    code: "https://github.com",
-    problemContext:
-      "The company was spending hundreds of hours manually processing and categorizing large volumes of unstructured data, leading to bottlenecks and human errors.",
-    objective:
-      "Develop an AI-driven automation tool that ingests, processes, and categorizes data with minimal human intervention, reducing turnaround time and error rates.",
-    systemFlow:
-      "Users upload documents via a React-based dashboard. The FastAPI backend processes files using LLM-powered classification and extraction pipelines. Results are stored and visualized in real-time dashboards.",
-    result:
-      "Processing time dropped from hours to minutes with 95% classification accuracy, saving the company $200K annually in manual labor costs.",
-  },
-  {
-    id: "project-three",
-    title: "Project Three",
-    description: "Scalable microservices architecture with Docker",
-    tech: ["Node.js", "Express", "Docker", "MongoDB"],
-    image: "https://placehold.co/1200x600/4f95e1/ffffff?text=Project+3",
-    live: "https://example.com",
-    code: "https://github.com",
-    problemContext:
-      "The monolithic application had become difficult to maintain, deploy, and scale. A single change required rebuilding the entire system, causing frequent downtime.",
-    objective:
-      "Migrate the monolith to a microservices architecture that enables independent deployment, scaling, and maintenance of each service.",
-    systemFlow:
-      "Each business capability runs as an independent Node.js/Express service with its own MongoDB instance. An API gateway handles routing and authentication. Services communicate via message queues for asynchronous tasks.",
-    result:
-      "Deployment frequency increased by 5x, recovery time decreased by 80%, and teams can now develop and deploy services independently without affecting others.",
+    id: "free-system-villegas",
+    image: "/projects/freesystemvillegas.png",
+    tech: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "TanStack Query",
+      "Zustand",
+      "React Hook Form",
+      "Zod",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "JWT",
+      "Swagger",
+      "Docker",
+    ],
+    live: "https://sistemalibrevillegas.vercel.app",
+    code: "https://github.com/Jesus24-Dev/Free-System-Villegas-Server",
+    en: {
+      title: "Free System Villegas – Kickboxing Gym Management",
+      description:
+        "Web platform for comprehensive kickboxing gym management, allowing administrators to manage athletes, coaches, gyms, competitions, registrations and payments through a modern architecture based on React, NestJS and PostgreSQL.",
+      problemContext:
+        "Kickboxing and martial arts gym management typically relies on spreadsheets, manual records and standalone applications that make it difficult to control athletes, coaches, payments and competition registrations. This fragmentation generates duplicate information, administrative errors and low traceability during the organization of sporting events. Additionally, the different actors involved require different permissions and functionalities, making a centralized system necessary to simplify daily management and keep information organized and secure.",
+      objective:
+        "Develop a complete web platform to centralize kickboxing gym administration through a role-based authentication system with specialized modules for managing athletes, coaches, gyms, competitions, registrations and payments. The solution aims to optimize administrative processes, guarantee data integrity and offer a modern experience for administrators, coaches and athletes alike.",
+      systemFlow:
+        "Users access the system through JWT authentication and, depending on their role (Administrator, Coach or Athlete), gain access only to authorized functionalities. Administrators manage users, gyms, competitions and general settings. Coaches manage their gym information, register athletes, oversee payments and check their athletes' history. Athletes can manage their profile and register payments. During competition organization, the system allows defining divisions, registering participants, validating information and exporting athlete lists by gym. All operations are validated before being stored in PostgreSQL, maintaining data consistency through Prisma and a modular architecture based on NestJS, while the React client consumes the API through Axios and TanStack Query to keep information synchronized.",
+      result:
+        "The project resulted in a complete platform for kickboxing gym administrative management, integrating in a single solution processes that previously required multiple tools. The application incorporates secure authentication via JWT, role-based authorization, client and server validations, pagination, logical record deletion, automatic documentation with Swagger, Excel data export and a scalable module-based architecture. Thanks to the separation between frontend and backend, the use of modern technologies and good development practices, the system facilitates future expansions and provides a solid foundation for the digitalization of sports organizations.",
+    },
+    es: {
+      title: "Free System Villegas – Gestión de Gimnasio de Kickboxing",
+      description:
+        "Plataforma web para la gestión integral de gimnasios de kickboxing, permitiendo administrar atletas, entrenadores, gimnasios, competiciones, inscripciones y pagos mediante una arquitectura moderna basada en React, NestJS y PostgreSQL.",
+      problemContext:
+        "La administración de gimnasios de kickboxing y artes marciales suele depender de hojas de cálculo, registros manuales y aplicaciones independientes que dificultan el control de atletas, entrenadores, pagos e inscripciones a competencias. Esta fragmentación genera duplicidad de información, errores administrativos y una baja trazabilidad durante la organización de eventos deportivos. Además, los distintos actores involucrados requieren permisos y funcionalidades diferentes, lo que hace necesario un sistema centralizado que simplifique la gestión diaria y permita mantener la información organizada y segura.",
+      objective:
+        "Desarrollar una plataforma web completa para centralizar la administración de gimnasios de kickboxing mediante un sistema con autenticación por roles y módulos especializados para la gestión de atletas, entrenadores, gimnasios, competencias, inscripciones y pagos. La solución busca optimizar los procesos administrativos, garantizar la integridad de los datos y ofrecer una experiencia moderna tanto para administradores como para entrenadores y atletas.",
+      systemFlow:
+        "Los usuarios acceden al sistema mediante autenticación con JWT y, según su rol (Administrador, Entrenador o Atleta), obtienen acceso únicamente a las funcionalidades autorizadas. Los administradores gestionan usuarios, gimnasios, competiciones y configuraciones generales. Los entrenadores administran la información de su gimnasio, registran atletas, supervisan pagos y consultan el historial de sus deportistas. Los atletas pueden gestionar su perfil y registrar pagos. Durante la organización de competencias, el sistema permite definir divisiones, registrar participantes, validar información y exportar listados de atletas por gimnasio. Todas las operaciones son validadas antes de almacenarse en PostgreSQL, manteniendo la consistencia de los datos mediante Prisma y una arquitectura modular basada en NestJS, mientras que el cliente React consume la API mediante Axios y TanStack Query para mantener la información sincronizada.",
+      result:
+        "El proyecto dio como resultado una plataforma completa para la gestión administrativa de gimnasios de kickboxing, integrando en una única solución procesos que anteriormente requerían múltiples herramientas. La aplicación incorpora autenticación segura mediante JWT, autorización basada en roles, validaciones tanto en cliente como en servidor, paginación, eliminación lógica de registros, documentación automática con Swagger, exportación de datos a Excel y una arquitectura escalable basada en módulos. Gracias a la separación entre frontend y backend, el uso de tecnologías modernas y buenas prácticas de desarrollo, el sistema facilita futuras ampliaciones y proporciona una base sólida para la digitalización de organizaciones deportivas.",
+    },
   },
 ]

@@ -21,3 +21,7 @@ html {
 body {
   @apply bg-denim-950 text-white;
 }
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
