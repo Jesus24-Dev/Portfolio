@@ -42,7 +42,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="min-h-screen flex items-center justify-center relative"
+      className="min-h-screen flex items-center justify-center relative grain"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-denim-950 via-denim-900 to-denim-950" />
 

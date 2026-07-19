@@ -20,7 +20,16 @@
     "github": "GitHub",
     "linkedin": "LinkedIn"
   },
+  "not_found": "Página no encontrada",
+  "go_home": "Ir al Inicio",
+  "stats": {
+    "projects": "Proyectos",
+    "technologies": "Tecnologías",
+    "clients": "Clientes Satisfechos",
+    "experience": "Años de Experiencia"
+  },
   "projects": {
+    "filter_all": "Todas",
     "title": "Proyectos",
     "view_project": "Ver Proyecto",
     "view_code": "Ver Código",

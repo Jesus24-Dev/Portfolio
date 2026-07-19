@@ -1,4 +1,4 @@
-import { useRef } from "react"
+import { useRef, useState, useMemo } from "react"
 import { useNavigate } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import { motion } from "framer-motion"
@@ -10,18 +10,32 @@ export default function Projects() {
   const navigate = useNavigate()
   const scrollRef = useRef<HTMLDivElement>(null)
   const lang = i18n.language.startsWith("es") ? "es" : "en"
+  const [selectedTech, setSelectedTech] = useState("")
+
+  const allTech = useMemo(() => {
+    const set = new Set<string>()
+    projects.forEach((p) => p.tech.forEach((t) => set.add(t)))
+    return Array.from(set).sort()
+  }, [])
+
+  const filtered = useMemo(
+    () =>
+      selectedTech
+        ? projects.filter((p) => p.tech.includes(selectedTech))
+        : projects,
+    [selectedTech]
+  )
 
   const scroll = (direction: "left" | "right") => {
     if (!scrollRef.current) return
-    const amount = 360
     scrollRef.current.scrollBy({
-      left: direction === "left" ? -amount : amount,
+      left: direction === "left" ? -360 : 360,
       behavior: "smooth",
     })
   }
 
   return (
-    <section id="projects" className="min-h-screen flex items-center relative">
+    <section id="projects" className="min-h-screen flex items-center relative grain">
       <div className="absolute inset-0 bg-gradient-to-tr from-denim-950 via-denim-900 to-denim-950" />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 py-20">
@@ -30,10 +44,36 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-4xl md:text-5xl font-bold text-center text-white mb-12"
+          className="text-4xl md:text-5xl font-bold text-center text-white mb-8"
         >
           {t("projects.title")}
         </motion.h2>
+
+        <div className="flex flex-wrap justify-center gap-2 mb-10">
+          <button
+            onClick={() => setSelectedTech("")}
+            className={`px-3 py-1.5 text-xs rounded-lg border transition-all duration-200 ${
+              !selectedTech
+                ? "bg-denim-600 border-denim-500 text-white"
+                : "bg-denim-800/50 border-denim-700/50 text-denim-300 hover:bg-denim-700/50"
+            }`}
+          >
+            {t("projects.filter_all")}
+          </button>
+          {allTech.map((tech) => (
+            <button
+              key={tech}
+              onClick={() => setSelectedTech(tech === selectedTech ? "" : tech)}
+              className={`px-3 py-1.5 text-xs rounded-lg border transition-all duration-200 ${
+                tech === selectedTech
+                  ? "bg-denim-600 border-denim-500 text-white"
+                  : "bg-denim-800/50 border-denim-700/50 text-denim-300 hover:bg-denim-700/50"
+              }`}
+            >
+              {tech}
+            </button>
+          ))}
+        </div>
 
         <div className="relative">
           <button
@@ -55,7 +95,7 @@ export default function Projects() {
             className="flex gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-4"
             style={{ scrollbarWidth: "none" }}
           >
-            {projects.map((project, index) => {
+            {filtered.map((project, index) => {
               const content = project[lang]
               return (
                 <motion.div
@@ -72,6 +112,7 @@ export default function Projects() {
                       src={project.image}
                       alt={content.title}
                       className="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
                     />
                   </div>
                   <div className="p-4">

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { motion } from "framer-motion"
 import { Code2, Database, Layout, Server, Cpu, Container } from "lucide-react"
@@ -11,13 +12,32 @@ const techIcons = [
   { icon: Container, label: "Docker" },
 ]
 
+const fullProfession = "Full Stack Developer | AI Automation | LLM Engineering"
+
 export default function Home() {
   const { t } = useTranslation()
+  const [displayed, setDisplayed] = useState("")
+  const [showCursor, setShowCursor] = useState(true)
+
+  useEffect(() => {
+    let i = 0
+    setDisplayed("")
+    const interval = setInterval(() => {
+      if (i <= fullProfession.length) {
+        setDisplayed(fullProfession.slice(0, i))
+        i++
+      } else {
+        clearInterval(interval)
+        setShowCursor(false)
+      }
+    }, 35)
+    return () => clearInterval(interval)
+  }, [])
 
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center relative overflow-hidden"
+      className="min-h-screen flex items-center justify-center relative overflow-hidden grain"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-denim-950 via-denim-900 to-denim-950" />
       <div className="absolute inset-0 opacity-20">
@@ -39,7 +59,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-5xl md:text-7xl font-bold text-white mb-6"
+          className="text-5xl md:text-7xl font-bold mb-6 text-gradient"
         >
           {t("home.name")}
         </motion.h1>
@@ -48,9 +68,10 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-xl md:text-2xl text-denim-300 mb-4 font-medium"
+          className="text-xl md:text-2xl text-denim-300 mb-4 font-medium min-h-[2rem]"
         >
-          {t("home.profession")}
+          {displayed}
+          {showCursor && <span className="cursor-blink" />}
         </motion.p>
 
         <motion.p
