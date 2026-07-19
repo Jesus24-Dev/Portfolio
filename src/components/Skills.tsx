@@ -61,7 +61,7 @@ export default function Skills() {
       id="skills"
       className="min-h-screen flex items-center justify-center relative"
     >
-      <div className="absolute inset-0 bg-gradient-to-bl from-denim-950 via-denim-900 to-denim-950" />
+      <div className="absolute inset-0 bg-white" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 py-20">
         <motion.h2
@@ -69,7 +69,7 @@ export default function Skills() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-4xl md:text-5xl font-bold text-center text-white mb-16"
+          className="text-4xl md:text-5xl font-bold text-center text-denim-900 mb-16"
         >
           {t("skills.title")}
         </motion.h2>
@@ -82,13 +82,13 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-denim-800/40 border border-denim-700/50 rounded-2xl p-6 hover:border-denim-500/50 transition-all duration-300 group"
+              className="bg-denim-50 border border-denim-200 rounded-2xl p-6 hover:border-denim-400 transition-all duration-300 group"
             >
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2 rounded-lg bg-denim-700/60 group-hover:bg-denim-600/60 transition-colors">
-                  <category.icon className="w-5 h-5 text-denim-400" />
+                <div className="p-2 rounded-lg bg-denim-200 group-hover:bg-denim-300 transition-colors">
+                  <category.icon className="w-5 h-5 text-denim-700" />
                 </div>
-                <h3 className="text-lg font-semibold text-white">
+                <h3 className="text-lg font-semibold text-denim-900">
                   {category.title}
                 </h3>
               </div>
@@ -96,7 +96,7 @@ export default function Skills() {
                 {category.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="px-3 py-1.5 text-sm rounded-lg bg-denim-800/60 text-denim-200 border border-denim-600/50 hover:bg-denim-700/60 hover:text-white hover:border-denim-400/50 transition-all duration-200"
+                    className="px-3 py-1.5 text-sm rounded-lg bg-denim-100 text-denim-700 border border-denim-200 hover:bg-denim-200 hover:text-denim-900 hover:border-denim-400 transition-all duration-200"
                   >
                     {skill}
                   </span>
