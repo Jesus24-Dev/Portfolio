@@ -66,4 +66,51 @@ export const projects: Project[] = [
         "El proyecto dio como resultado una plataforma completa para la gestión administrativa de gimnasios de kickboxing, integrando en una única solución procesos que anteriormente requerían múltiples herramientas. La aplicación incorpora autenticación segura mediante JWT, autorización basada en roles, validaciones tanto en cliente como en servidor, paginación, eliminación lógica de registros, documentación automática con Swagger, exportación de datos a Excel y una arquitectura escalable basada en módulos. Gracias a la separación entre frontend y backend, el uso de tecnologías modernas y buenas prácticas de desarrollo, el sistema facilita futuras ampliaciones y proporciona una base sólida para la digitalización de organizaciones deportivas.",
     },
   },
+  {
+    id: "dr-logistics-ca",
+    image: "/projects/drlogistcsca.jpeg",
+    tech: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Express",
+      "Node.js",
+      "Prisma",
+      "PostgreSQL",
+      "JWT",
+      "Docker",
+      "React Flow",
+      "Zod",
+    ],
+    live: "",
+    code: "https://github.com/Jesus24-Dev/proyecto-p3-mvc-seccion1-grupo-e10",
+    en: {
+      title: "Dr Logistics CA – Courier Logistics Management",
+      description:
+        "Web platform for courier company logistics management, allowing administrators to manage users, agencies, shipments, packages, contacts and automations through a modern architecture based on React, Express, Prisma and PostgreSQL.",
+      problemContext:
+        "Logistics and courier companies handle large volumes of information daily related to clients, agencies, packages and shipments. When these processes are managed through independent tools or manual records, the probability of errors, inconsistencies and operational delays increases. Additionally, managing multiple branches requires controlling permissions, maintaining centralized information and offering tools that allow real-time operational status visualization. The project was born to offer an integral solution that concentrates these processes in a single administrative platform.",
+      objective:
+        "Develop a web system to centralize the administrative operation of a courier company, integrating modules for authentication, user management, agencies, contacts, shipments, packages and sub-accounts. The platform incorporates metrics dashboards, role-based access control, visual automation management and a layered architecture (MVC) that facilitates maintenance, scalability and the incorporation of new functionalities.",
+      systemFlow:
+        "Administrators access the system through JWT authentication and manage the logistics network from a centralized dashboard. Through the dashboard they can view general metrics and manage users, agencies, contacts, shipments and packages. Each shipment records its complete life cycle, while packages automatically generate unique tracking codes and can be associated with specific orders. Agencies function as independent sub-accounts with their own appearance configuration and internal members. Additionally, the system incorporates a visual automation editor that allows designing workflows with triggers, conditions, webhooks and actions, storing the configuration for future executions.",
+      result:
+        "The project resulted in a complete administrative platform for courier company logistics management, developed under a layered architecture using Express, Prisma and PostgreSQL on the backend, together with React and Vite on the frontend. JWT authentication, role-based access control, dashboard with indicators, CRUDs for the main business modules, multi-agency support, automatic tracking code generation, visual automation management and Docker deployment were implemented. The modular architecture facilitates system evolution and constitutes a solid foundation for future integrations with external services and automation engines.",
+    },
+    es: {
+      title: "Dr Logistics CA – Gestión Logística Courier",
+      description:
+        "Plataforma web para la gestión logística de empresas courier, permitiendo administrar usuarios, agencias, envíos, paquetes, contactos y automatizaciones mediante una arquitectura moderna basada en React, Express, Prisma y PostgreSQL.",
+      problemContext:
+        "Las empresas de logística y encomiendas manejan diariamente grandes volúmenes de información relacionados con clientes, agencias, paquetes y envíos. Cuando estos procesos se administran mediante herramientas independientes o registros manuales, aumenta la probabilidad de errores, inconsistencias y retrasos operativos. Además, la administración de múltiples sucursales requiere controlar permisos, mantener información centralizada y ofrecer herramientas que permitan visualizar el estado de la operación en tiempo real. El proyecto nace para ofrecer una solución integral que concentre estos procesos en una única plataforma administrativa.",
+      objective:
+        "Desarrollar un sistema web para centralizar la operación administrativa de una empresa courier, integrando módulos de autenticación, gestión de usuarios, agencias, contactos, envíos, paquetes y subcuentas. La plataforma incorpora paneles de métricas, control de acceso mediante roles, gestión visual de automatizaciones y una arquitectura basada en capas (MVC) que facilita el mantenimiento, la escalabilidad y la incorporación de nuevas funcionalidades.",
+      systemFlow:
+        "Los administradores acceden al sistema mediante autenticación con JWT y administran la red logística desde un panel centralizado. A través del dashboard pueden consultar métricas generales y gestionar usuarios, agencias, contactos, envíos y paquetes. Cada envío registra su ciclo de vida completo, mientras que los paquetes generan automáticamente códigos de rastreo únicos y pueden asociarse a órdenes específicas. Las agencias funcionan como subcuentas independientes con configuración propia de apariencia y miembros internos. Además, el sistema incorpora un editor visual de automatizaciones que permite diseñar flujos de trabajo con disparadores, condiciones, webhooks y acciones, almacenando la configuración para futuras ejecuciones.",
+      result:
+        "El proyecto dio como resultado una plataforma administrativa completa para la gestión logística de empresas courier, desarrollada bajo una arquitectura por capas utilizando Express, Prisma y PostgreSQL en el backend, junto con React y Vite en el frontend. Se implementaron autenticación mediante JWT, control de acceso por roles, dashboard con indicadores, CRUDs para los principales módulos del negocio, soporte para múltiples agencias, generación automática de códigos de rastreo, gestión visual de automatizaciones y despliegue mediante Docker. La arquitectura modular facilita la evolución del sistema y constituye una base sólida para futuras integraciones con servicios externos y motores de automatización.",
+    },
+  },
 ]
