@@ -23,7 +23,16 @@
   "projects": {
     "title": "Proyectos",
     "view_project": "Ver Proyecto",
-    "view_code": "Ver Código"
+    "view_code": "Ver Código",
+    "detail": {
+      "problem_context": "Contexto del Problema",
+      "objective": "Objetivo",
+      "system_flow": "Flujo del Sistema",
+      "technologies": "Tecnologías",
+      "result": "Resultado y Valor Generado",
+      "links": "Enlaces",
+      "back": "← Volver a Proyectos"
+    }
   },
   "skills": {
     "title": "Habilidades y Tecnologías"

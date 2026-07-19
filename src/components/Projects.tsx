@@ -1,36 +1,12 @@
+import { useNavigate } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import { motion } from "framer-motion"
 import { ExternalLink, Code2 } from "lucide-react"
-
-const projects = [
-  {
-    title: "Project One",
-    description: "A full-stack web application built with React and Node.js",
-    tech: ["React", "Node.js", "PostgreSQL", "Docker"],
-    image: "https://placehold.co/600x400/1a5fb4/ffffff?text=Project+1",
-    live: "https://example.com",
-    code: "https://github.com",
-  },
-  {
-    title: "Project Two",
-    description: "AI-powered automation tool for data processing",
-    tech: ["Python", "FastAPI", "React", "AI"],
-    image: "https://placehold.co/600x400/2878cf/ffffff?text=Project+2",
-    live: "https://example.com",
-    code: "https://github.com",
-  },
-  {
-    title: "Project Three",
-    description: "Scalable microservices architecture with Docker",
-    tech: ["Node.js", "Express", "Docker", "MongoDB"],
-    image: "https://placehold.co/600x400/4f95e1/ffffff?text=Project+3",
-    live: "https://example.com",
-    code: "https://github.com",
-  },
-]
+import { projects } from "../data/projects"
 
 export default function Projects() {
   const { t } = useTranslation()
+  const navigate = useNavigate()
 
   return (
     <section
@@ -58,7 +34,8 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group bg-denim-800/40 border border-denim-700/50 rounded-2xl overflow-hidden hover:border-denim-500/50 transition-all duration-300"
+              onClick={() => navigate(`/project/${project.id}`)}
+              className="group bg-denim-800/40 border border-denim-700/50 rounded-2xl overflow-hidden hover:border-denim-500/50 transition-all duration-300 cursor-pointer"
             >
               <div className="overflow-hidden">
                 <img
@@ -89,6 +66,7 @@ export default function Projects() {
                     href={project.live}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
                     className="flex items-center gap-1 text-sm text-denim-300 hover:text-denim-200 transition-colors"
                   >
                     <ExternalLink className="w-4 h-4" />
@@ -98,6 +76,7 @@ export default function Projects() {
                     href={project.code}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
                     className="flex items-center gap-1 text-sm text-denim-300 hover:text-denim-200 transition-colors"
                   >
                     <Code2 className="w-4 h-4" />
