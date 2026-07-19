@@ -25,7 +25,9 @@ export default function Contact() {
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         {
           from_name: formData.name,
+          email: formData.email,
           from_email: formData.email,
+          reply_to: formData.email,
           message: formData.message,
         },
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY
