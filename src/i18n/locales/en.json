@@ -9,13 +9,15 @@
   "home": {
     "greeting": "Hi, I'm",
     "name": "Jesús Sirit",
-    "profession": "Full Stack Developer | AI Automation | LLM Engineering",
-    "description": "Full Stack Developer focused on scalable backend systems, modern web applications, automation and AI-powered solutions.",
-    "tech_stack": "Tech Stack"
+    "profession": "Automation Specialist | AI & Workflow Automation",
+    "description": "I design and implement workflow automations, integrate business applications, and build AI-powered solutions that streamline operations and reduce manual work.",
+    "tech_stack": "Core Technologies",
+    "view_projects": "View My Projects",
+    "contact_me": "Let's Work Together"
   },
   "about": {
     "title": "About Me",
-    "description": "I'm a Full Stack Developer with a strong focus on backend development, passionate about building scalable, secure, and maintainable software.\n\nMy primary stack includes TypeScript, Node.js, Express, React, PostgreSQL, and Docker, and I enjoy designing REST APIs, architecting backend systems, and applying best practices such as SOLID principles, Clean Code, testing, and API security.\n\nBeyond web development, I've expanded my expertise into AI-powered applications, integrating Large Language Models (LLMs), applying Prompt Engineering and Context Engineering, and developing intelligent workflows through automation platforms like n8n and Make.",
+    "description": "I'm an Automation Specialist with a technical background in Full Stack Development, focused on designing workflows, integrating business applications, and improving operational efficiency through automation.\n\nI work with platforms like n8n and Make, connecting APIs, webhooks, databases, and external services to build reliable automation systems. My experience includes data processing, workflow orchestration, error handling, API integrations, and automating repetitive administrative tasks.\n\nI also have a strong development background with TypeScript, Node.js, Express, PostgreSQL, and Docker, which allows me to go beyond no-code solutions and build custom integrations whenever a workflow requires more technical flexibility.\n\nI'm particularly interested in AI-powered automation, LLM integrations, and building practical solutions that generate measurable business value.",
     "contact_me": "Contact Me",
     "github": "GitHub",
     "linkedin": "LinkedIn"
@@ -25,12 +27,18 @@
   "stats": {
     "projects": "Projects",
     "technologies": "Technologies",
-    "clients": "Happy Clients",
-    "experience": "Years Experience"
+    "time_reduction": "Time Reduction",
+    "departments": "Departments Optimized"
   },
   "projects": {
-    "filter_all": "All",
-    "title": "Projects",
+    "filter_all": "All Projects",
+    "filter_automation": "Workflow Automation",
+    "filter_ai": "AI Automation",
+    "filter_integrations": "API Integrations",
+    "filter_development": "Full Stack Development",
+    "title": "Featured Projects",
+    "subtitle": "Automation solutions, integrations, and software projects focused on solving real operational problems.",
+    "empty": "No projects in this category yet.",
     "view_project": "View Project",
     "view_code": "View Code",
     "detail": {
@@ -44,10 +52,12 @@
     }
   },
   "skills": {
-    "title": "Skills & Technologies"
+    "title": "Skills & Technologies",
+    "subtitle": "Technical capabilities for building automations, integrations, and intelligent business solutions."
   },
   "contact": {
-    "title": "Get In Touch",
+    "title": "Let's Work Together",
+    "subtitle": "Have a process that needs automation or an integration in mind? Let's discuss how I can help.",
     "name": "Name",
     "email": "Email",
     "message": "Message",
@@ -57,6 +67,6 @@
     "error": "Failed to send message. Please try again.",
     "placeholder_name": "Your name",
     "placeholder_email": "your@email.com",
-    "placeholder_message": "Your message..."
+    "placeholder_message": "Tell me about your project or automation needs..."
   }
 }

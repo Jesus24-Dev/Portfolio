@@ -1,30 +1,40 @@
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { motion } from "framer-motion"
-import { Code2, Database, Layout, Server, Cpu, Container } from "lucide-react"
+import {
+  Code2,
+  Database,
+  Workflow,
+  Webhook,
+  BrainCircuit,
+} from "lucide-react"
 
 const techIcons = [
+  { icon: Workflow, label: "n8n" },
+  { icon: Workflow, label: "Make" },
+  { icon: Webhook, label: "REST APIs & Webhooks" },
+  { icon: BrainCircuit, label: "AI Integrations" },
+  { icon: Database, label: "PostgreSQL & SQL" },
   { icon: Code2, label: "TypeScript" },
-  { icon: Server, label: "Node.js" },
-  { icon: Layout, label: "Express" },
-  { icon: Cpu, label: "React" },
-  { icon: Database, label: "PostgreSQL" },
-  { icon: Container, label: "Docker" },
 ]
-
-const fullProfession = "Full Stack Developer | AI Automation | LLM Engineering"
 
 export default function Home() {
   const { t } = useTranslation()
   const [displayed, setDisplayed] = useState("")
   const [showCursor, setShowCursor] = useState(true)
+  const profession = t("home.profession")
+
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
+  }
 
   useEffect(() => {
     let i = 0
     setDisplayed("")
+    setShowCursor(true)
     const interval = setInterval(() => {
-      if (i <= fullProfession.length) {
-        setDisplayed(fullProfession.slice(0, i))
+      if (i <= profession.length) {
+        setDisplayed(profession.slice(0, i))
         i++
       } else {
         clearInterval(interval)
@@ -32,7 +42,7 @@ export default function Home() {
       }
     }, 35)
     return () => clearInterval(interval)
-  }, [])
+  }, [profession])
 
   return (
     <section
@@ -78,10 +88,30 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="text-denim-200 text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed"
+          className="text-denim-200 text-lg md:text-xl max-w-2xl mx-auto mb-8 leading-relaxed"
         >
           {t("home.description")}
         </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.35 }}
+          className="flex flex-col sm:flex-row justify-center gap-4 mb-12"
+        >
+          <button
+            onClick={() => scrollTo("projects")}
+            className="px-6 py-3 rounded-xl bg-denim-600 hover:bg-denim-500 text-white font-medium transition-all duration-300 cursor-pointer"
+          >
+            {t("home.view_projects")}
+          </button>
+          <button
+            onClick={() => scrollTo("contact")}
+            className="px-6 py-3 rounded-xl border border-denim-600 text-denim-200 hover:bg-denim-800 hover:text-white font-medium transition-all duration-300 cursor-pointer"
+          >
+            {t("home.contact_me")}
+          </button>
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

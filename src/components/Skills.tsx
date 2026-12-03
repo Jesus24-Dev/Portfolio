@@ -1,55 +1,84 @@
 import { useTranslation } from "react-i18next"
 import { motion } from "framer-motion"
 import {
-  Code2, Layout, Server, Database, Container,
-  ShieldCheck, Cpu, GitBranch, Shield
+  Workflow, BrainCircuit, Webhook, Server, Database, Code2,
 } from "lucide-react"
 
 const skillCategories = [
   {
-    title: "Programming Languages",
-    skills: ["TypeScript", "JavaScript (ES6+)", "Java", "SQL", "HTML5", "CSS3"],
-    icon: Code2,
+    title: "Workflow Automation",
+    icon: Workflow,
+    skills: [
+      "n8n",
+      "Make",
+      "Zapier",
+      "Workflow Design",
+      "Process Automation",
+      "Error Handling",
+      "Workflow Orchestration",
+    ],
   },
   {
-    title: "Frontend",
-    skills: ["React", "React Router", "Context API", "Redux", "Tailwind CSS", "Bootstrap"],
-    icon: Layout,
+    title: "AI & LLM Integration",
+    icon: BrainCircuit,
+    skills: [
+      "OpenAI API",
+      "LLM Integration",
+      "Prompt Engineering",
+      "Context Engineering",
+      "AI Workflows",
+      "AI Agents",
+    ],
   },
   {
-    title: "Backend",
-    skills: ["Node.js", "Express", "NestJS", "Spring Boot", "REST APIs", "Webhooks"],
+    title: "API & Integrations",
+    icon: Webhook,
+    skills: [
+      "REST APIs",
+      "Webhooks",
+      "HTTP Requests",
+      "JSON",
+      "API Authentication",
+      "Third-Party Integrations",
+      "HMAC Signatures",
+    ],
+  },
+  {
+    title: "Backend Development",
     icon: Server,
+    skills: [
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "Node.js",
+      "Express",
+      "NestJS",
+      "SQL",
+    ],
   },
   {
-    title: "Databases",
-    skills: ["PostgreSQL", "MySQL", "SQLite", "Prisma ORM", "Sequelize"],
+    title: "Databases & Infrastructure",
     icon: Database,
+    skills: [
+      "PostgreSQL",
+      "MySQL",
+      "SQLite",
+      "Prisma ORM",
+      "Docker",
+      "Docker Compose",
+      "Linux (Ubuntu)",
+    ],
   },
   {
-    title: "DevOps",
-    skills: ["Docker", "Docker Compose", "Linux (Ubuntu)", "Git", "GitHub"],
-    icon: Container,
-  },
-  {
-    title: "Testing",
-    skills: ["Jest", "JUnit", "Mockito"],
-    icon: ShieldCheck,
-  },
-  {
-    title: "AI & Automation",
-    skills: ["OpenAI API / LLM Integration", "Prompt Engineering", "Context Engineering", "AI Agents", "n8n", "Make", "Zapier"],
-    icon: Cpu,
-  },
-  {
-    title: "Architecture",
-    skills: ["Clean Architecture", "Layered Architecture", "SOLID", "Clean Code", "Design Patterns", "REST API Design"],
-    icon: GitBranch,
-  },
-  {
-    title: "Security",
-    skills: ["OWASP Top 10", "API Security", "Input Validation", "Authentication & Authorization"],
-    icon: Shield,
+    title: "Tools & Development",
+    icon: Code2,
+    skills: [
+      "Git",
+      "GitHub",
+      "Google Sheets",
+      "Google Forms",
+      "React",
+      "Tailwind CSS",
+    ],
   },
 ]
 
@@ -69,10 +98,20 @@ export default function Skills() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-4xl md:text-5xl font-bold text-center text-denim-900 mb-16"
+          className="text-4xl md:text-5xl font-bold text-center text-denim-900 mb-4"
         >
           {t("skills.title")}
         </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="text-center text-denim-600 max-w-2xl mx-auto mb-16"
+        >
+          {t("skills.subtitle")}
+        </motion.p>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {skillCategories.map((category, index) => (

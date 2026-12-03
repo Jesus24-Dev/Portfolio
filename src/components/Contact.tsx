@@ -54,10 +54,20 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-4xl md:text-5xl font-bold text-center text-white mb-12"
+          className="text-4xl md:text-5xl font-bold text-center text-white mb-4"
         >
           {t("contact.title")}
         </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="text-center text-denim-300 max-w-xl mx-auto mb-12"
+        >
+          {t("contact.subtitle")}
+        </motion.p>
 
         <motion.form
           initial={{ opacity: 0, y: 20 }}

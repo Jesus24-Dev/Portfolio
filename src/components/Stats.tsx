@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next"
 import { motion } from "framer-motion"
-import { Code2, FolderGit2, Users, Award } from "lucide-react"
+import { Code2, FolderGit2, Clock, Building2 } from "lucide-react"
 import { projects } from "../data/projects"
 
 const allTech = new Set(projects.flatMap((p) => p.tech))
@@ -8,8 +8,8 @@ const allTech = new Set(projects.flatMap((p) => p.tech))
 const stats = [
   { icon: FolderGit2, key: "projects", value: projects.length },
   { icon: Code2, key: "technologies", value: allTech.size },
-  { icon: Users, key: "clients", value: 5 },
-  { icon: Award, key: "experience", value: 3 },
+  { icon: Clock, key: "time_reduction", value: "50%" },
+  { icon: Building2, key: "departments", value: 3 },
 ]
 
 export default function Stats() {

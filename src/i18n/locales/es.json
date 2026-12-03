@@ -9,13 +9,15 @@
   "home": {
     "greeting": "Hola, soy",
     "name": "Jesús Sirit",
-    "profession": "Full Stack Developer | AI Automation | LLM Engineering",
-    "description": "Desarrollador Full Stack enfocado en sistemas backend escalables, aplicaciones web modernas, automatización y soluciones impulsadas por IA.",
-    "tech_stack": "Stack Tecnológico"
+    "profession": "Especialista en Automatización | IA y Workflow Automation",
+    "description": "Diseño e implemento automatizaciones, integro aplicaciones empresariales y desarrollo soluciones impulsadas por IA para optimizar operaciones y reducir el trabajo manual.",
+    "tech_stack": "Tecnologías Principales",
+    "view_projects": "Ver Mis Proyectos",
+    "contact_me": "Trabajemos Juntos"
   },
   "about": {
     "title": "Sobre Mí",
-    "description": "Soy un Desarrollador Full Stack con un fuerte enfoque en desarrollo backend, apasionado por construir software escalable, seguro y mantenible.\n\nMi stack principal incluye TypeScript, Node.js, Express, React, PostgreSQL y Docker, y disfruto diseñar REST APIs, arquitecturar sistemas backend y aplicar mejores prácticas como principios SOLID, Clean Code, testing y seguridad en APIs.\n\nMás allá del desarrollo web, he expandido mi experiencia hacia aplicaciones impulsadas por IA, integrando Grandes Modelos de Lenguaje (LLMs), aplicando Prompt Engineering y Context Engineering, y desarrollando flujos de trabajo inteligentes a través de plataformas de automatización como n8n y Make.",
+    "description": "Soy Especialista en Automatización con formación técnica en Desarrollo Full Stack, enfocado en diseñar flujos de trabajo, integrar aplicaciones empresariales y mejorar la eficiencia operativa mediante la automatización.\n\nTrabajo con plataformas como n8n y Make, conectando APIs, webhooks, bases de datos y servicios externos para construir sistemas de automatización confiables. Mi experiencia incluye procesamiento de datos, orquestación de workflows, manejo de errores, integraciones mediante APIs y automatización de tareas administrativas repetitivas.\n\nTambién cuento con una sólida base en desarrollo de software utilizando TypeScript, Node.js, Express, PostgreSQL y Docker, lo que me permite ir más allá de las soluciones no-code y desarrollar integraciones personalizadas cuando un flujo de trabajo requiere mayor flexibilidad técnica.\n\nMe interesa especialmente la automatización impulsada por inteligencia artificial, las integraciones con LLMs y el desarrollo de soluciones prácticas que generen valor medible para las empresas.",
     "contact_me": "Contáctame",
     "github": "GitHub",
     "linkedin": "LinkedIn"
@@ -25,12 +27,18 @@
   "stats": {
     "projects": "Proyectos",
     "technologies": "Tecnologías",
-    "clients": "Clientes Satisfechos",
-    "experience": "Años de Experiencia"
+    "time_reduction": "Reducción del Tiempo de Trabajo",
+    "departments": "Departamentos Optimizados"
   },
   "projects": {
-    "filter_all": "Todas",
-    "title": "Proyectos",
+    "filter_all": "Todos los Proyectos",
+    "filter_automation": "Automatización de Workflows",
+    "filter_ai": "Automatización con IA",
+    "filter_integrations": "Integraciones de APIs",
+    "filter_development": "Desarrollo Full Stack",
+    "title": "Proyectos Destacados",
+    "subtitle": "Soluciones de automatización, integraciones y proyectos de software enfocados en resolver problemas operativos reales.",
+    "empty": "Aún no hay proyectos en esta categoría.",
     "view_project": "Ver Proyecto",
     "view_code": "Ver Código",
     "detail": {
@@ -38,16 +46,18 @@
       "objective": "Objetivo",
       "system_flow": "Flujo del Sistema",
       "technologies": "Tecnologías",
-      "result": "Resultado y Valor Generado",
+      "result": "Resultados y Valor Generado",
       "links": "Enlaces",
       "back": "← Volver a Proyectos"
     }
   },
   "skills": {
-    "title": "Habilidades y Tecnologías"
+    "title": "Habilidades y Tecnologías",
+    "subtitle": "Capacidades técnicas para desarrollar automatizaciones, integraciones y soluciones empresariales inteligentes."
   },
   "contact": {
-    "title": "Contáctame",
+    "title": "Trabajemos Juntos",
+    "subtitle": "¿Tienes un proceso que necesita automatización o una integración en mente? Hablemos sobre cómo puedo ayudarte.",
     "name": "Nombre",
     "email": "Correo",
     "message": "Mensaje",
@@ -57,6 +67,6 @@
     "error": "Error al enviar el mensaje. Intenta de nuevo.",
     "placeholder_name": "Tu nombre",
     "placeholder_email": "tu@correo.com",
-    "placeholder_message": "Tu mensaje..."
+    "placeholder_message": "Cuéntame sobre tu proyecto o necesidades de automatización..."
   }
 }
