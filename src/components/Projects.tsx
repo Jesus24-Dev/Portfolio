@@ -1,15 +1,28 @@
-import { useRef } from "react"
+import { useRef, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import { motion } from "framer-motion"
 import { ChevronLeft, ChevronRight } from "lucide-react"
-import { projects } from "../data/projects"
+import {
+  projects,
+  projectCategories,
+  type ProjectCategory,
+} from "../data/projects"
+import { cn } from "../lib/utils"
 
 export default function Projects() {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const scrollRef = useRef<HTMLDivElement>(null)
   const lang = i18n.language.startsWith("es") ? "es" : "en"
+  const [activeCategory, setActiveCategory] = useState<"all" | ProjectCategory>(
+    "all"
+  )
+
+  const filteredProjects =
+    activeCategory === "all"
+      ? projects
+      : projects.filter((project) => project.category === activeCategory)
 
   const scroll = (direction: "left" | "right") => {
     if (!scrollRef.current) return
@@ -29,10 +42,43 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-4xl md:text-5xl font-bold text-center text-white mb-12"
+          className="text-4xl md:text-5xl font-bold text-center text-white mb-4"
         >
           {t("projects.title")}
         </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="text-center text-denim-300 max-w-2xl mx-auto mb-8"
+        >
+          {t("projects.subtitle")}
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="flex flex-wrap justify-center gap-2 mb-10"
+        >
+          {projectCategories.map((category) => (
+            <button
+              key={category.id}
+              onClick={() => setActiveCategory(category.id)}
+              className={cn(
+                "px-4 py-2 rounded-full text-sm font-medium border transition-all duration-300 cursor-pointer",
+                activeCategory === category.id
+                  ? "bg-denim-500 border-denim-500 text-white"
+                  : "bg-denim-800/50 border-denim-700/50 text-denim-300 hover:border-denim-500/50 hover:text-white"
+              )}
+            >
+              {t(category.labelKey)}
+            </button>
+          ))}
+        </motion.div>
 
         <div className="relative">
           <button
@@ -54,7 +100,12 @@ export default function Projects() {
             className="flex gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-4"
             style={{ scrollbarWidth: "none" }}
           >
-            {projects.map((project, index) => {
+            {filteredProjects.length === 0 && (
+              <p className="w-full text-center text-denim-300 py-16">
+                {t("projects.empty")}
+              </p>
+            )}
+            {filteredProjects.map((project, index) => {
               const content = project[lang]
               return (
                 <motion.div
