@@ -39,6 +39,52 @@ export const projectCategories: ProjectCategoryFilter[] = [
 
 export const projects: Project[] = [
   {
+    id: "ai-support-triage-pipeline",
+    category: "ai-automation",
+    image: "/projects/ai-support-triage-pipeline.png",
+    tech: [
+      "n8n",
+      "AI Agent",
+      "OpenAI / Gemini API",
+      "Structured Output Parser",
+      "JavaScript",
+      "PostgreSQL",
+      "SQL",
+      "Slack API",
+      "Gmail API",
+      "Notion API",
+      "Docker",
+    ],
+    live: "",
+    code: "",
+    en: {
+      title: "AI-Powered Support & Operations Triage Pipeline",
+      description:
+        "Event-driven, fault-tolerant automation pipeline that ingests support emails in real time, classifies and routes them with AI plus deterministic business rules, and dispatches operational alerts within seconds.",
+      problemContext:
+        "Operations and support teams face significant bottlenecks when manually reviewing, categorizing and routing high volumes of incoming emails. Manual triage leads to delayed response times on critical production incidents (P1), inconsistent ticket prioritization, duplicated database entries and lack of real-time visibility for cross-functional teams such as Engineering, Billing and Operations.",
+      objective:
+        "Design and deploy an event-driven, fault-tolerant automation pipeline that ingests incoming support emails in real time, uses deterministic AI classification alongside hard-coded business rules to assess priority and sentiment, ensures idempotent database persistence and dispatches dynamic operational alerts to the right team within seconds.",
+      systemFlow:
+        "The pipeline listens for incoming emails via Gmail, normalizes payload schemas, generates unique idempotent keys and filters out automated replies (Out of Office) or empty messages before consuming LLM tokens. An AI Agent (temperature 0.1) paired with a Structured Output Parser strictly enforces a JSON schema for category, priority, sentiment, summary and suggested action, while a JavaScript validation layer overrides AI decisions when critical keywords (such as 500 internal or production down) are detected. Tickets are routed through conditional logic and persisted with idempotent UPSERT (ON CONFLICT DO NOTHING) operations into PostgreSQL/Notion. Rich Slack Block Kit notifications are dynamically routed to specific channels based on severity and the original email is tagged as Processed_AI. Node-level retry policies, AI error fallback branches for manual review and a global Error Trigger that logs failures into a Dead Letter Queue with instant DevOps alerts provide end-to-end resilience.",
+      result:
+        "Reduced triage time by 95%+, cutting average ticket classification and routing from ~25 minutes of manual review to under 8 seconds end-to-end. Critical P1 incidents are never missed thanks to immediate escalation that combines LLM intent analysis with deterministic JavaScript override rules. Data integrity and fault tolerance reached 100% by eliminating duplicate tickets through idempotent writes and preventing ticket loss during third-party API outages via fallback branches and global error monitoring.",
+    },
+    es: {
+      title: "Pipeline de Triage de Soporte y Operaciones con IA",
+      description:
+        "Pipeline de automatización orientado a eventos y tolerante a fallos que ingiere correos de soporte en tiempo real, los clasifica y enruta con IA junto a reglas de negocio deterministas, y despacha alertas operativas en segundos.",
+      problemContext:
+        "Los equipos de operaciones y soporte enfrentan cuellos de botella importantes al revisar, categorizar y enrutar manualmente altos volúmenes de correos entrantes. El triage manual provoca tiempos de respuesta lentos ante incidentes críticos de producción (P1), priorización inconsistente de tickets, registros duplicados en base de datos y falta de visibilidad en tiempo real para equipos transversales como Ingeniería, Facturación y Operaciones.",
+      objective:
+        "Diseñar y desplegar un pipeline de automatización orientado a eventos y tolerante a fallos que ingiere correos de soporte en tiempo real, usa clasificación con IA determinista junto a reglas de negocio codificadas para evaluar prioridad y sentimiento, garantiza una persistencia idempotente en base de datos y despacha alertas operativas dinámicas al equipo correcto en segundos.",
+      systemFlow:
+        "El pipeline escucha correos entrantes mediante Gmail, normaliza los esquemas de los payloads, genera claves únicas idempotentes y filtra respuestas automáticas (Out of Office) o mensajes vacíos antes de consumir tokens del LLM. Un AI Agent (temperatura 0.1) junto a un Structured Output Parser impone estrictamente un esquema JSON para categoría, prioridad, sentimiento, resumen y acción sugerida, mientras que una capa de validación en JavaScript sobrescribe las decisiones de la IA cuando detecta palabras clave críticas (como 500 internal o production down). Los tickets se enrutan mediante lógica condicional y se persisten con operaciones UPSERT idempotentes (ON CONFLICT DO NOTHING) en PostgreSQL/Notion. Las notificaciones enriquecidas con Slack Block Kit se enrutan dinámicamente a canales específicos según la severidad y el correo original se etiqueta como Processed_AI. Las políticas de reintentos a nivel de nodo, las ramas de respaldo ante errores de IA para revisión manual y un Error Trigger global que registra fallos en una Dead Letter Queue con alertas instantáneas a DevOps aportan resiliencia de extremo a extremo.",
+      result:
+        "Se redujo el tiempo de triage en más del 95%, pasando de ~25 minutos de revisión manual a menos de 8 segundos de extremo a extremo en la clasificación y enrutamiento de tickets. Los incidentes críticos P1 nunca se pasan por alto gracias a una escalación inmediata que combina el análisis de intención del LLM con reglas deterministas de sobrescritura en JavaScript. La integridad de datos y la tolerancia a fallos alcanzaron el 100% al eliminar tickets duplicados mediante escrituras idempotentes y evitar la pérdida de tickets durante caídas de APIs de terceros mediante ramas de respaldo y monitoreo global de errores.",
+    },
+  },
+  {
     id: "secure-focus-tracker-automation",
     category: "api-integrations",
     image: "/projects/focus-automation-workflow.png",
