@@ -39,6 +39,51 @@ export const projectCategories: ProjectCategoryFilter[] = [
 
 export const projects: Project[] = [
   {
+    id: "crm-pipeline-etl-reporting",
+    category: "workflow-automation",
+    image: "/projects/crm-pipeline-etl-reporting.png",
+    tech: [
+      "n8n",
+      "GoHighLevel API v2",
+      "JavaScript",
+      "PostgreSQL",
+      "Google Sheets",
+      "Slack API",
+      "Gmail API",
+      "Docker",
+    ],
+    live: "",
+    code: "",
+    en: {
+      title:
+        "Automated CRM Pipeline ETL & Executive Reporting (GoHighLevel to PostgreSQL, Sheets, Slack & Email)",
+      description:
+        "Fully automated, idempotent ETL and reporting pipeline that extracts opportunity data from GoHighLevel on a fixed schedule, enforces data quality and KPI calculations, and delivers consolidated executive summaries to stakeholders without manual intervention.",
+      problemContext:
+        "Revenue and operations teams often rely on manual CSV exports and spreadsheet formatting to track CRM pipeline performance. This manual workflow is time-consuming, prone to duplicate records or human error, and delays visibility into high-value opportunities that stall without timely follow-up.",
+      objective:
+        "Build a fully automated, idempotent ETL and reporting pipeline that extracts opportunity data from GoHighLevel on a fixed schedule, enforces data quality and KPI calculations, synchronizes records across relational and operational storage, and delivers consolidated executive summaries to stakeholders without manual intervention.",
+      systemFlow:
+        "A scheduled trigger initiates a paginated API request (GET /opportunities/search) to the GoHighLevel API v2 with automatic retry handling, splitting the returned opportunity array into individual records. A JavaScript processing layer standardizes currency, timestamps and field types, deduplicates records by opportunity_id, flags deals inactive for 14+ days (is_stalled) and aggregates global pipeline KPIs. Cleaned records are upserted idempotently into PostgreSQL (opportunity_id primary key) for historical persistence and synchronized in parallel with Google Sheets for live operational visibility. Aggregated metrics and top stalled opportunities are compiled into a single payload and distributed simultaneously to Slack and Gmail in formatted executive reports.",
+      result:
+        "Eliminated recurring manual CRM exports and spreadsheet compilation through scheduled, hands-free execution, achieving zero manual reporting overhead. Duplicate entries across reruns were prevented using primary-key upserts and strict schema normalization, ensuring reliable data integrity. Proactive pipeline visibility highlights stalled deals (+14 days without activity) alongside real-time win rates and open/won pipeline values in every digest. Built-in retry policies and fault-tolerant error routing ensure temporary API or storage hiccups do not silently break reporting delivery.",
+    },
+    es: {
+      title:
+        "Pipeline ETL y Reportes Ejecutivos Automatizados del CRM (GoHighLevel a PostgreSQL, Sheets, Slack y Email)",
+      description:
+        "Pipeline ETL y de reportes totalmente automatizado e idempotente que extrae datos de oportunidades desde GoHighLevel en un horario fijo, aplica calidad de datos y cálculos de KPI, y entrega resúmenes ejecutivos consolidados a los interesados sin intervención manual.",
+      problemContext:
+        "Los equipos de ingresos y operaciones suelen depender de exportaciones CSV manuales y del formateo de hojas de cálculo para seguir el rendimiento del pipeline del CRM. Este flujo manual consume tiempo, es propenso a registros duplicados o errores humanos y retrasa la visibilidad de oportunidades de alto valor que se estancan sin un seguimiento oportuno.",
+      objective:
+        "Construir un pipeline ETL y de reportes totalmente automatizado e idempotente que extrae datos de oportunidades desde GoHighLevel en un horario fijo, aplica calidad de datos y cálculos de KPI, sincroniza registros entre almacenamiento relacional y operativo, y entrega resúmenes ejecutivos consolidados a los interesados sin intervención manual.",
+      systemFlow:
+        "Un disparador programado inicia una solicitud paginada a la API (GET /opportunities/search) de GoHighLevel API v2 con manejo automático de reintentos, dividiendo el arreglo de oportunidades devuelto en registros individuales. Una capa de procesamiento en JavaScript estandariza moneda, marcas de tiempo y tipos de datos, deduplica registros por opportunity_id, marca las oportunidades inactivas por 14+ días (is_stalled) y agrega los KPI globales del pipeline. Los registros limpios se insertan de forma idempotente en PostgreSQL (clave primaria opportunity_id) para persistencia histórica y se sincronizan en paralelo con Google Sheets para visibilidad operativa en vivo. Las métricas agregadas y las principales oportunidades estancadas se compilan en un único payload y se distribuyen simultáneamente a Slack y Gmail en reportes ejecutivos formateados.",
+      result:
+        "Se eliminaron las exportaciones manuales recurrentes del CRM y la compilación de hojas de cálculo mediante una ejecución programada y sin intervención, alcanzando cero sobrecarga de reportes manuales. Se evitaron entradas duplicadas entre ejecuciones usando upserts por clave primaria y una normalización estricta del esquema, garantizando una integridad de datos confiable. La visibilidad proactiva del pipeline resalta las oportunidades estancadas (+14 días sin actividad) junto con tasas de cierre en tiempo real y valores de pipeline abierto/ganado en cada resumen. Las políticas de reintentos integradas y el enrutamiento de errores tolerante a fallos garantizan que caídas temporales de API o almacenamiento no rompan silenciosamente la entrega de reportes.",
+    },
+  },
+  {
     id: "ai-support-triage-pipeline",
     category: "ai-automation",
     image: "/projects/ai-support-triage-pipeline.png",
